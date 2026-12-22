@@ -5,5 +5,5 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/")
-public class AcervoController {
+public class AcervoController implements AcervoOpenApi {
 }
