@@ -1,4 +1,11 @@
 package com.devforce.acervo.controller.dto.response;
 
-public record AcervoResponseDTO() {
-}
+import java.util.UUID;
+
+public record AcervoResponseDTO(
+        UUID id,
+        String nomeLivro,
+        String editora,
+        String isbn,
+        Integer anoPublicacao
+) {}
