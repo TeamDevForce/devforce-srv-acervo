@@ -1,11 +1,16 @@
 package com.devforce.acervo.controller.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import com.devforce.acervo.domain.enums.Categoria;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.ISBN;
 
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
 public record LivroRequestDTO(
+
         @NotBlank(message = "Título obrigatório")
         @Size(max = 200)
         String titulo,
@@ -14,18 +19,16 @@ public record LivroRequestDTO(
         @Size(max = 200)
         String editora,
 
-        @NotBlank(message = "Autor é obrigatório")
-        @Size(max = 200)
-        String autor,
-
-        @NotBlank(message = "Categoria obrigatória")
-        @Size(max = 200)
-        String categoria,
-
-        @Positive(message = "Ano inválido")
+        @Positive
         Integer anoPublicacao,
 
-        @ISBN(type = ISBN.Type.ANY,
-                message = "ISBN inválido")
-        String isbn
+        @ISBN(type = ISBN.Type.ANY)
+        String isbn,
+
+        @NotEmpty(message = "Informe pelo menos um autor")
+        List<@NotNull @Valid AutorRequestDTO> autores,
+
+        @NotEmpty(message = "Informe pelo menos uma categoria")
+        Set<@NotNull(message = "Categoria inválida") Categoria> categorias
+
 ) {}

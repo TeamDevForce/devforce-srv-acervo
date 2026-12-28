@@ -1,4 +1,8 @@
 package com.devforce.acervo.controller.dto.response;
 
-public record AutorResponseDTO() {
-}
+import java.util.UUID;
+
+public record AutorResponseDTO(
+        UUID id,
+        String nome
+) {}
