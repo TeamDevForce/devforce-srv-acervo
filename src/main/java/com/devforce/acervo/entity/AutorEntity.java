@@ -24,6 +24,6 @@ public class AutorEntity {
     @Column(nullable = false, length = 200)
     private String nome;
 
-    @OneToMany(mappedBy = "autores", fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "autores", fetch = FetchType.LAZY)
     private List<LivroEntity> publicacoes = new ArrayList<>();
 }
