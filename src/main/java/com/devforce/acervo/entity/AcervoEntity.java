@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.ToString;
 
 import java.util.UUID;
 
@@ -18,4 +17,5 @@ public class AcervoEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Id
     private UUID id;
+
 }
